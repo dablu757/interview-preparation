@@ -66,12 +66,37 @@ class Solution:
 # caller's input. Time complexity: O(n log n) because of sorting. The merge
 # itself takes O(n), and the extra result space is O(n).
 #
-# The reference solution below avoids that mutation. Since the input is already
-# sorted, it scans each interval at most once: time complexity O(n), with O(n)
-# extra space for the result.
+# The linear solutions below avoid that mutation. Since the input is already
+# sorted, they scan each interval at most once: time complexity O(n), with
+# O(n) extra space for the result.
 
 
-# Reference solution: Time O(n) | Extra space O(n)
+# 1. Easy-to-remember solution: Time O(n) | Extra space O(n)
+class EasyToRememberSolution:
+    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:
+        merged = []
+        new_start, new_end = newInterval
+
+        for current in intervals:
+            # Current interval is completely before the new interval.
+            if current[1] < new_start:
+                merged.append(current)
+
+            # Current interval is completely after the new interval.
+            elif current[0] > new_end:
+                merged.append([new_start, new_end])
+                new_start, new_end = current
+
+            # The intervals overlap, so merge them.
+            else:
+                new_start = min(current[0], new_start)
+                new_end = max(current[1], new_end)
+
+        merged.append([new_start, new_end])
+        return merged
+
+
+# 2. Three-phase reference solution: Time O(n) | Extra space O(n)
 class ReferenceSolution:
     def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:
         result = []
