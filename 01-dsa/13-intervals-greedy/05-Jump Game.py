@@ -55,18 +55,28 @@ class MemoizedSolution:
 
 
 '''
-Why greedy works:
-At every index, keep `farthest`, the farthest position reachable from all
-positions seen so far.
+Interview Explanation (1 Minute)
 
-- If index > farthest, we cannot even stand on this index, so the last index
-  is unreachable.
-- Otherwise, update farthest with index + nums[index].
-- If farthest reaches the last index, return True.
+The key observation is that I don't need to track every possible jump path. I only need to know the farthest index I can reach so far.
 
-We do not need to remember every jump path. Reaching farther is always at
-least as good as reaching less far, so only the farthest reachable position
-matters.
+I maintain a variable farthest which represents the maximum reachable index from all positions processed until now.
+
+While traversing the array:
+
+If the current index is greater than farthest, it means I cannot even reach this position, so reaching the end is impossible and I return False.
+Otherwise, I update farthest as:
+    farthest = max(farthest, index + nums[index])
+
+This extends my reachable range.
+
+If farthest reaches or crosses the last index, I return True.
+
+The greedy choice works because reaching a farther position is always better than reaching a nearer position. Therefore, 
+instead of storing all possible paths, I only keep track of the farthest reachable index.
+
+Time Complexity: O(n)
+
+Space Complexity: O(1)
 '''
 
 
