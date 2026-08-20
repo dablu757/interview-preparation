@@ -32,6 +32,7 @@ from heapq import heappop, heappush
 from typing import List
 
 
+# Time: O(n log n) | Extra space: O(n)
 class Solution:
     def minMeetingRooms(self, intervals: List[List[int]]) -> int:
         if not intervals:
