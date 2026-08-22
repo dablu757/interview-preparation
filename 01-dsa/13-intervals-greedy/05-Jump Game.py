@@ -57,13 +57,17 @@ class MemoizedSolution:
 '''
 Interview Explanation (1 Minute)
 
-The key observation is that I don't need to track every possible jump path. I only need to know the farthest index I can reach so far.
+The key observation is that I don't need to track every possible jump path. 
+I only need to know the farthest index I can reach so far.
 
-I maintain a variable farthest which represents the maximum reachable index from all positions processed until now.
+I maintain a variable farthest which represents the maximum reachable index from all 
+positions processed until now.
 
 While traversing the array:
 
-If the current index is greater than farthest, it means I cannot even reach this position, so reaching the end is impossible and I return False.
+If the current index is greater than farthest, it means I cannot even reach this position, 
+so reaching the end is impossible and I return False.
+
 Otherwise, I update farthest as:
     farthest = max(farthest, index + nums[index])
 
@@ -71,7 +75,8 @@ This extends my reachable range.
 
 If farthest reaches or crosses the last index, I return True.
 
-The greedy choice works because reaching a farther position is always better than reaching a nearer position. Therefore, 
+The greedy choice works because reaching a farther position is always better 
+than reaching a nearer position. Therefore, 
 instead of storing all possible paths, I only keep track of the farthest reachable index.
 
 Time Complexity: O(n)
