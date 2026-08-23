@@ -26,38 +26,58 @@ class BruteForceSolution:
         if len(hand) % groupSize != 0:
             return False
 
-        remaining_cards = sorted(hand)
+        hand.sort()
 
-        # Repeatedly build one group starting with the smallest remaining card.
-        while remaining_cards:
-            group_start = remaining_cards[0]
+        while hand:
+            first = hand[0]
 
-            for card in range(group_start, group_start + groupSize):
-                if card not in remaining_cards:
+            for i in range(groupSize):
+                card = first + i
+
+                if card not in hand:
                     return False
-                remaining_cards.remove(card)
+
+                hand.remove(card)
 
         return True
 
 
 '''
-How to optimize:
-Removing from a Python list costs O(n), which makes the brute-force solution
-slow. Instead, store each card's frequency in a hash map.
+Interview note: a common frequency-map mistake
 
-For each smallest card with a positive count:
-1. It must start one or more groups.
-2. Let `groups_to_make` be its count.
-3. Every card from `start` to `start + groupSize - 1` must have at least that
-   many copies. Decrease each count by `groups_to_make`.
+This looks reasonable, but is incorrect:
 
-Example: if count[1] = 2 and groupSize = 3, then there must be at least two
-copies each of 2 and 3, because the two 1s must start [1,2,3] groups.
+    freq = Counter(hand)
 
-Complexity:
-- Sorting distinct card values costs O(n log n).
-- Frequency updates touch each card occurrence across the groups: O(n).
-- Overall time: O(n log n); extra space: O(n).
+    for card in sorted(freq):
+        if freq[card] == 0:
+            continue
+
+        for i in range(groupSize):
+            current = card + i
+            if freq[current] <= 0:
+                return False
+            freq[current] -= 1
+
+Why? `sorted(freq)` contains every DISTINCT card value exactly once.
+
+For hand = [1, 1, 2, 2, 3, 3] and groupSize = 3, the first pass creates
+[1, 2, 3], but one copy of each card remains. We must process 1 again to
+create another [1, 2, 3]. Instead, the loop moves to 2 and incorrectly tries
+to create [2, 3, 4].
+
+Key lesson:
+Do not confuse distinct values with remaining elements. Keep finding the
+smallest remaining card, consume one consecutive group, delete exhausted
+keys, and repeat until no cards remain.
+
+Useful Python reminders:
+- Counter(hand): creates a frequency map.
+- min(freq): returns the smallest remaining card value.
+- freq.get(card, 0): safely treats a missing card as frequency 0.
+- del freq[card]: removes a card key after all copies are consumed.
+
+Complexity of the solution below: O(n log n) time and O(n) extra space.
 '''
 
 
@@ -67,18 +87,20 @@ class Solution:
         if len(hand) % groupSize != 0:
             return False
 
-        counts = Counter(hand)
+        freq = Counter(hand)
 
-        for group_start in sorted(counts):
-            groups_to_make = counts[group_start]
+        # Always form the next group from the smallest remaining card.
+        while freq:
+            first = min(freq)
 
-            if groups_to_make == 0:
-                continue
+            for offset in range(groupSize):
+                card = first + offset
 
-            # Use every copy of the smallest remaining card to start groups.
-            for card in range(group_start, group_start + groupSize):
-                if counts[card] < groups_to_make:
+                if freq.get(card, 0) == 0:
                     return False
-                counts[card] -= groups_to_make
+
+                freq[card] -= 1
+                if freq[card] == 0:
+                    del freq[card]
 
         return True

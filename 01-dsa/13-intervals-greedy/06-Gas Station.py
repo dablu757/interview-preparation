@@ -116,7 +116,5 @@ class Solution:
                 start = i + 1
                 tank = 0
 
-        if total < 0:
-            return -1
-
-        return start
+        return -1 if total < 0 else start
+   
