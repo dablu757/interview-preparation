@@ -27,19 +27,12 @@ the same list.
 | # | Question | Core decision | Key rule | Time |
 |---|---|---|---|---|
 | 1 | [78. Subsets](01-Subsets.py) | Include or exclude `nums[index]` | Every element has exactly two branches | `O(n × 2^n)` |
-
 | 2 | [39. Combination Sum](02-Combination%20Sum.py) | Take or skip `candidates[index]` | Take keeps index; skip advances it | Exponential |
-
 | 3 | [46. Permutations](03-Permutations.py) | Fill next position with an unused number | Swap → recurse → swap back | `O(n × n!)` |
-
 | 4 | [90. Subsets II](04-Subsets%20II.py) | Include choices starting at `start` | Sort; skip duplicates only at same depth | `O(n × 2^n)` |
-
 | 5 | [79. Word Search](05-Word%20Search.py) | Move to one of four neighboring cells | Mark cell → explore → restore cell | `O(rows × cols × 4^L)` |
-
 | 6 | [131. Palindrome Partitioning](06-Palindrome%20Partitioning.py) | Try every end for the next substring | Recurse from `end + 1` only if palindrome | `O(n × 2^n)` |
-
 | 7 | [31. Next Permutation](07-Next%20Permutation.py) | Find the smallest lexicographic increase | Pivot → swap → reverse suffix | `O(n)` |
-
 | 8 | [3720. Lexicographically Smallest Permutation > Target](08-Lexicographically%20Smallest%20Permutation%20Greater%20Than%20Target.py) | Match target, then minimally exceed it | Match → increase → sorted suffix | `O(n)` for lowercase letters |
 
 
