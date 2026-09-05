@@ -6,7 +6,7 @@ I have more than three years of experience in backend development,
 primarily focused on:
     reliable and scalable backend systems,
     distributed microservices,
-    responsive APIs,
+    high-performance APIs,
 
 I completed my M.Tech in Information Technology from IIIT Allahabad in 2023. 
 Before that, I completed my B.Tech in Computer Science and Engineering from JECRC, Jaipur.
@@ -23,9 +23,9 @@ Apart from backend development,
 I’m also involved in DevOps activities, including building CI/CD pipelines 
 and deploying containerized applications on the Azure cloud using Azure Kubernetes Service (AKS).
 
-I’ve been recognized with multiple spot recognition awards for my contributions.
+I’ve been recognized with multiple spot recognition awards for my contributions  to key projects.
 
-if am taking about my hobbies , I enjoy trekking and exploring nature.
+Outside of work, I enjoy trekking and exploring nature.
 ------------------------------------------------------------------------------
 
 One of the technically challenging projects I worked on was a supply-chain optimization platform that 
