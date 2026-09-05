@@ -1,0 +1,45 @@
+Good morning, everyone.
+Thank you for giving me this opportunity.
+
+I’m Dablu Chauhan currently working as a Software Engineer at Adani AI Labs in Ahmedabad. 
+I have more than three years of experience in backend development,
+primarily focused on:
+    reliable and scalable backend systems,
+    distributed microservices,
+    responsive APIs,
+
+I completed my M.Tech in Information Technology from IIIT Allahabad in 2023. 
+Before that, I completed my B.Tech in Computer Science and Engineering from JECRC, Jaipur.
+
+In my current role,
+    I take ownership of backend design and implementation.
+        My work includes:
+            system architecture, 
+            API design,
+            asynchronous workflows, and database design.
+
+
+Apart from backend development, 
+I’m also involved in DevOps activities, including building CI/CD pipelines 
+and deploying containerized applications on the Azure cloud using Azure Kubernetes Service (AKS).
+
+I’ve been recognized with multiple spot recognition awards for my contributions.
+
+if am taking about my hobbies , I enjoy trekking and exploring nature.
+------------------------------------------------------------------------------
+
+One of the technically challenging projects I worked on was a supply-chain optimization platform that 
+processed large volumes of data while supporting multiple users concurrently. 
+I worked on improving its scalability and performance using asynchronous processing and task parallelism.
+
+I’ve also been recognized with multiple spot recognition awards for my contributions.
+
+I enjoy solving complex engineering problems and building reliable, high-performance systems.
+
+if am taking about my hobbies , I enjoy trekking and exploring nature.
+
+I’m now looking for an opportunity where I can leverage my backend and cloud experience, 
+take greater ownership of system design, and contribute to building scalable and reliable systems.
+
+Thank you.
+
