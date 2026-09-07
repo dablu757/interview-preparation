@@ -2,7 +2,7 @@
 
 ## 1. The 30-Second Interview Pitch
 > "For any index $i$, the water trapped above it is constrained by the shorter of its two tallest boundaries minus its own height:
-> $$\text{water}[i] = \min(\text{max\_left}, \text{max\_right}) - \text{height}[i]$$
+> $$\text{water}[i] = \min(\text{maxLeft}, \text{maxRight}) - \text{height}[i]$$
 > Rather than spending $O(n)$ space storing prefix and suffix maximums, we can use two pointers moving inward. Whichever boundary is shorter acts as the bottleneck for that side, so we can calculate its trapped water immediately in $O(1)$ extra space."
 
 ---
@@ -15,7 +15,7 @@
 - **Space Complexity:** $O(1)$
 
 ### Approach 2: Dynamic Programming (Prefix & Suffix Max)
-- **Idea:** Precompute `left_max[i]` (left-to-right) and `right_max[i]` (right-to-left). Trapped water is $\sum (\min(\text{left\_max}[i], \text{right\_max}[i]) - \text{height}[i])$.
+- **Idea:** Precompute `left_max[i]` (left-to-right) and `right_max[i]` (right-to-left). Trapped water is $\sum (\min(\text{leftMax}[i], \text{rightMax}[i]) - \text{height}[i])$.
 - **Time Complexity:** $O(n)$
 - **Space Complexity:** $O(n)$
 
@@ -99,7 +99,7 @@ When `height[left] < height[right]`:
   3. Pop the lowest cell from the min-heap.
   4. Inspect its 4 neighbors:
      - If an unvisited neighbor is lower than the popped cell's height, water trapped = `popped_height - neighbor_height`.
-     - Update the neighbor's effective boundary height: $\max(\text{popped\_height}, \text{neighbor\_height})$.
+     - Update the neighbor's effective boundary height: $\max(\text{poppedHeight}, \text{neighborHeight})$.
      - Push the neighbor into the min-heap.
   5. **Complexity:** $O(M \cdot N \log(M \cdot N))$ time, $O(M \cdot N)$ space.
 
@@ -116,7 +116,7 @@ When `height[left] < height[right]`:
 - **Interviewer's Goal:** Test if you truly understand the column vs layer formula.
 - **Answer:**
   - Column method (Two Pointers / DP):
-    $$\text{water} = \sum (\min(\text{left\_max}[i], \text{right\_max}[i]) - \text{height}[i]) \times w[i]$$
+    $$\text{water} = \sum (\min(\text{leftMax}[i], \text{rightMax}[i]) - \text{height}[i]) \times w[i]$$
   - Each column simply holds water proportional to its width $w[i]$.
 
 ### Follow-Up 4: "What if there is a drain/hole at index `k` where all water escapes?"
