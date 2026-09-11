@@ -1,0 +1,100 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 8321 >>
+stream
+q 0.080 0.250 0.480 rg 30.00 775.00 535.00 50.00 re f Q
+BT /F2 13 Tf 1.000 1.000 1.000 rg 45.00 804.00 Td (INPUT BLEND OPTIMIZER \(IBO\) - SDE-2 BACKEND CHEATSHEET) Tj ET
+BT /F1 8.5 Tf 0.880 0.930 1.000 rg 45.00 788.00 Td (Core Impact: Eliminated 95% Engineering Effort & Guaranteed Best Chemical Mix at Lowest Cost) Tj ET
+q 0.960 0.980 1.000 rg 0.750 0.850 0.950 RG 1 w 30.00 672.00 535.00 93.00 re B Q
+BT /F2 9.8 Tf 0.080 0.250 0.480 rg 42.00 750.00 Td (1. THE 60-SECOND OPENING PITCH \(CLEAR, CREDIBLE & 100% SDE-2\)) Tj ET
+BT /F3 8 Tf 0.150 0.150 0.150 rg 42.00 736.00 Td ("In my recent project, I designed and developed the backend for the Input Blend Optimizer \(IBO\).) Tj ET
+BT /F3 8 Tf 0.150 0.150 0.150 rg 42.00 725.00 Td (In cement manufacturing, plant chemists spent 3-4 hours every shift manually guessing limestone and fuel blends) Tj ET
+BT /F3 8 Tf 0.150 0.150 0.150 rg 42.00 714.00 Td (in spreadsheets. This manual effort was exhausting and left huge money on the table because humans play it safe.) Tj ET
+BT /F3 8 Tf 0.150 0.150 0.150 rg 42.00 703.00 Td (While our OR Scientist built the MILP math model to guarantee the absolute best quality mix at lowest cost,) Tj ET
+BT /F3 8 Tf 0.150 0.150 0.150 rg 42.00 692.00 Td (I owned the backend: architecting the FastAPI microservice, integrating with our Databricks Lakehouse, building) Tj ET
+BT /F3 8 Tf 0.150 0.150 0.150 rg 42.00 681.00 Td (a 4-layer telemetry cleaning pipeline with automated historical fallbacks, and decoupling CPU-heavy solver jobs via) Tj ET
+BT /F3 8 Tf 0.150 0.150 0.150 rg 42.00 670.00 Td (Celery & Redis \(<40ms API\). We cut calculation effort from 4 hours to <3 seconds and saved 12.5 Cr \(~$1.5M\) per plant.") Tj ET
+q 0.970 0.990 0.970 rg 0.750 0.880 0.750 RG 1 w 30.00 560.00 260.00 103.00 re B Q
+BT /F2 9.2 Tf 0.100 0.500 0.100 rg 40.00 650.00 Td (2. WIN #1: SAVED 95% HUMAN EFFORT) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 40.00 635.00 Td (* 4 Hours -> 3 Seconds: Eliminated tedious spreadsheet) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 40.00 623.50 Td (  trial-and-error for plant process engineers.) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 40.00 612.00 Td (* Intra-Day Agility: Enabled 4-6 dynamic re-runs/day as) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 40.00 600.50 Td (  soon as fresh lab telemetry arrives from the quarry.) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 40.00 589.00 Td (* Zero Manual Data Entry: Direct Databricks integration) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 40.00 577.50 Td (  pulled assays automatically without manual copy-paste.) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 40.00 566.00 Td (* Pre-Flight Validation: Instant checks catch bad inputs.) Tj ET
+q 0.960 0.980 1.000 rg 0.750 0.850 0.950 RG 1 w 305.00 560.00 260.00 103.00 re B Q
+BT /F2 9.2 Tf 0.080 0.250 0.480 rg 315.00 650.00 Td (3. WIN #2: BEST MIX AT LOWEST COST) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 315.00 635.00 Td (* Guaranteed Global Optimality: MILP solver mathematically) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 315.00 623.50 Td (  finds the cheapest possible mix meeting all moduli.) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 315.00 612.00 Td (* Cheap Fuel Maximization: Prioritized low-cost Alternative) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 315.00 600.50 Td (  Fuels \(AFR\) over expensive imported petcoke.) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 315.00 589.00 Td (* Additive Slashing: Maximized captive limestone usage,) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 315.00 577.50 Td (  cutting costly bauxite & iron ore additives by 15-25%.) Tj ET
+BT /F1 8 Tf 0.200 0.200 0.200 rg 315.00 566.00 Td (* Direct Savings: Cut clinker cost by 35-70 Rs per ton.) Tj ET
+q 0.980 0.980 0.990 rg 0.820 0.850 0.900 RG 1 w 30.00 435.00 535.00 115.00 re B Q
+BT /F2 9.5 Tf 0.080 0.250 0.480 rg 42.00 534.00 Td (4. SYSTEM ARCHITECTURE & DATA FLOW \(WHAT TO DRAW ON WHITEBOARD\)) Tj ET
+BT /F1 8 Tf 0.150 0.150 0.150 rg 42.00 519.00 Td ([1. Client Request] -> React UI uploads Excel or triggers Databricks query via POST /ibo/upload/execute.) Tj ET
+BT /F1 8 Tf 0.150 0.150 0.150 rg 42.00 507.50 Td ([2. API Gateway]     -> FastAPI validates JWT auth, checks rate-limits \(SlowAPI\), checks Redis Idempotency Lock.) Tj ET
+BT /F1 8 Tf 0.150 0.150 0.150 rg 42.00 496.00 Td ([3. Pre-Flight Gate] -> SchemaValidator checks headers, positive flowrates, and basic feasibility in <100ms.) Tj ET
+BT /F1 8 Tf 0.150 0.150 0.150 rg 42.00 484.50 Td ([4. Task Queue]      -> API immediately returns HTTP 202 + job_id, enqueuing payload to Celery / Redis queue.) Tj ET
+BT /F1 8 Tf 0.150 0.150 0.150 rg 42.00 473.00 Td ([5. Datalake Engine] -> Worker executes 4-stage pipeline: queries Databricks + auto-imputes missing assays via historical window.) Tj ET
+BT /F1 8 Tf 0.150 0.150 0.150 rg 42.00 461.50 Td ([6. Solver Wrap]    -> Worker invokes OR-Tools solver in isolated worker thread, writes output workbook to Azure Blob.) Tj ET
+BT /F1 8 Tf 0.150 0.150 0.150 rg 42.00 450.00 Td ([7. Notification]   -> Worker updates PostgreSQL state to 'COMPLETED' and pushes real-time status to client via SSE.) Tj ET
+q 0.970 0.970 0.970 rg 0.800 0.800 0.800 RG 1 w 30.00 160.00 535.00 265.00 re B Q
+BT /F2 9.5 Tf 0.100 0.100 0.100 rg 42.00 409.00 Td (5. TOP 4 SDE-2 TECHNICAL FOLLOW-UP QUESTIONS & ANSWERS) Tj ET
+BT /F2 8.2 Tf 0.080 0.250 0.480 rg 42.00 394.00 Td (Q1: How did you integrate the OR Scientist's mathematical code into your production backend?) Tj ET
+BT /F1 7.8 Tf 0.200 0.200 0.200 rg 42.00 383.50 Td (A: I decoupled the solver using Clean Architecture \(OptionORModel in domain layer\). The mathematical model) Tj ET
+BT /F1 7.8 Tf 0.200 0.200 0.200 rg 42.00 374.00 Td (   has zero knowledge of FastAPI or databases. My application use-cases prepare sanitized domain DataFrames,) Tj ET
+BT /F1 7.8 Tf 0.200 0.200 0.200 rg 42.00 364.50 Td (   execute the solver via a worker threadpool/queue, and handle results, error codes, and persistence cleanly.) Tj ET
+BT /F2 8.2 Tf 0.080 0.250 0.480 rg 42.00 351.50 Td (Q2: How did you handle dirty, delayed, or missing lab assay data from Databricks?) Tj ET
+BT /F1 7.8 Tf 0.200 0.200 0.200 rg 42.00 341.00 Td (A: I designed a 4-layer transformation pipeline with Circuit Breakers. If Databricks is delayed or chemical) Tj ET
+BT /F1 7.8 Tf 0.200 0.200 0.200 rg 42.00 331.50 Td (   oxides \(SiO2, CaO\) are null, Layer 1 automatically queries a 7-day rolling historical average for that quarry.) Tj ET
+BT /F1 7.8 Tf 0.200 0.200 0.200 rg 42.00 322.00 Td (   Layer 4 then normalizes total oxides to 100%, ensuring the OR-Tools solver receives mathematically clean data.) Tj ET
+BT /F2 8.2 Tf 0.080 0.250 0.480 rg 42.00 309.00 Td (Q3: Why use Celery/Redis instead of running the solver inside the FastAPI request handler?) Tj ET
+BT /F1 7.8 Tf 0.200 0.200 0.200 rg 42.00 298.50 Td (A: OR-Tools is CPU-bound C++. In Python, heavy CPU execution blocks the asyncio event loop, freezing health) Tj ET
+BT /F1 7.8 Tf 0.200 0.200 0.200 rg 42.00 289.00 Td (   checks \(/healthz\) and dropping concurrent requests. Decoupling into an async worker queue keeps our API) Tj ET
+BT /F1 7.8 Tf 0.200 0.200 0.200 rg 42.00 279.50 Td (   gateway non-blocking \(<40ms\) and allows us to scale compute workers independently on AKS using KEDA.) Tj ET
+BT /F2 8.2 Tf 0.080 0.250 0.480 rg 42.00 266.50 Td (Q4: How did you prevent race conditions or duplicate submissions from plant operators?) Tj ET
+BT /F1 7.8 Tf 0.200 0.200 0.200 rg 42.00 256.00 Td (A: I implemented an idempotency layer using Redis SETNX with a 5-minute TTL, keyed on a deterministic hash) Tj ET
+BT /F1 7.8 Tf 0.200 0.200 0.200 rg 42.00 246.50 Td (   of plant_id + shift_id + constraints. If a user double-clicks or plant Wi-Fi retries, the API returns the active job_id.) Tj ET
+q 0.080 0.250 0.480 rg 30.00 95.00 535.00 55.00 re f Q
+BT /F2 9 Tf 1.000 1.000 0.500 rg 45.00 134.00 Td (CORE BUSINESS & OPERATIONAL IMPACT METRICS:) Tj ET
+BT /F1 8.2 Tf 1.000 1.000 1.000 rg 45.00 120.00 Td (* Lowest Cost Mix: Saved 35-70 Rs/ton clinker -> 12.5 Crore INR \(~$1.5M USD\) annualized savings per plant.) Tj ET
+BT /F1 8.2 Tf 1.000 1.000 1.000 rg 45.00 107.00 Td (* Saved Human Effort: Blend cycle slashed from 4 hours -> <3 seconds \(95%+ human labor saved per shift\).) Tj ET
+BT /F3 7.5 Tf 0.500 0.500 0.500 rg 205.00 80.00 Td (Prepared for SDE-2 Backend Technical & System Design Interviews) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000267 00000 n 
+0000008640 00000 n 
+0000008710 00000 n 
+0000008785 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+8863
+%%EOF
