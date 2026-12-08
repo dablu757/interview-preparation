@@ -67,7 +67,7 @@ Useful interview questions: Is this regional or global? Are reads cacheable? Wha
 
 **Goal:** Create a compact URL and redirect requests quickly. The redirect path is typically much more read-heavy than URL creation.
 
-*Diagram convention: solid arrows are synchronous request-path calls; dashed arrows are asynchronous or cache-population work. Cylinders are durable stores; rounded boxes are stateless services.*
+*Diagram convention (used throughout): solid arrows are synchronous request-path calls; dashed arrows are asynchronous, event, or cache-population work. Cylinders are durable stores; rounded boxes are stateless services. Each diagram deliberately shows only the components needed to explain a user flow and its correctness boundary.*
 
 ```mermaid
 flowchart LR
@@ -125,7 +125,8 @@ flowchart LR
 	Pay --> PSP[Payment provider]
 	PSP -.->|webhook / payment result| Pay
 	Pay -->|confirm or release hold| Booking
-	Booking -.->|confirmed order event| Bus[(Event bus / outbox relay)]
+	Booking -->|persist final state| Orders
+	Orders -.->|outbox: confirmed order| Bus[(Event bus)]
 	Bus -.-> Ticket[Ticket issuer]
 	Bus -.-> Notify[Notification service]
 	Bus -.-> Analytics[Analytics]
@@ -208,9 +209,10 @@ flowchart LR
 	API --> Template[Template service]
 	Template --> TemplateDB[(Versioned template DB)]
 	API -->|durably accept: 202| Requests[(Request DB + outbox)]
+	API -->|schedule intent| Schedule[(Schedule store)]
 	Requests -.->|publish| Critical[(Critical topic)]
 	Requests -.->|publish| Bulk[(Bulk topic)]
-	Schedule[(Schedule store)] -.->|publish due work| Critical
+	Schedule -.->|publish due work| Critical
 	Schedule -.->|publish due work| Bulk
 	Critical --> Workers[Channel workers]
 	Bulk --> Workers

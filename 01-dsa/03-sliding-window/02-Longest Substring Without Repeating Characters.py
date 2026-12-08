@@ -48,16 +48,18 @@ Key idea:
 '''
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
+        n = len(s)
         freqMap = {}
         left = 0
-        right = 0
         longestSubstring = 0
 
-        while right < len(s):
+        if n == 0:
+            return longestSubstring
 
+        for right in range(n):
             freqMap[s[right]] = freqMap.get(s[right], 0) + 1
 
-            while freqMap[s[right]] > 1:
+            while left <= right and len(freqMap) < right - left + 1:
                 freqMap[s[left]] -= 1
 
                 if freqMap[s[left]] == 0:
@@ -65,11 +67,6 @@ class Solution:
 
                 left += 1
 
-            longestSubstring = max(
-                longestSubstring,
-                right - left + 1
-            )
-
-            right += 1
+            longestSubstring = max(longestSubstring, right - left + 1)
 
         return longestSubstring
