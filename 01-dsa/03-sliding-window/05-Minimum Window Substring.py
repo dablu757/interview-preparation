@@ -16,6 +16,23 @@ Explanation: The minimum window substring "BANC" includes 'A', 'B', and 'C' from
 
 class Solution:
     def minWindow(self, s: str, t: str) -> str:
+        """
+        Use a variable-size sliding window.
+
+        `freqT` starts as the number of each character required by `t`.
+        As the right pointer expands the window, decrement its character's
+        requirement. `count` tracks how many *distinct* required characters
+        are still unsatisfied; a character becomes satisfied when its
+        requirement reaches 0.
+
+        Once `count == 0`, the current window contains every character in
+        `t`, including duplicates. Shrink it from the left as much as possible
+        and record the shortest valid window. Removing a character makes the
+        window invalid only when its requirement becomes positive again.
+
+        Time: O(len(s) + len(t)) because each pointer moves forward at most
+        len(s) times. Space: O(number of distinct characters in t).
+        """
         if not s or not t or len(t) > len(s):
             return ""
 
