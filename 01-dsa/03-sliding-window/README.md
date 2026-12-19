@@ -1,130 +1,126 @@
 # Sliding Window Cheat Sheet
 
-Quick revision guide for sliding-window problems.
+Use sliding window when the problem asks about a **contiguous** subarray or substring and the answer can be updated as its boundaries move.
 
-## Core Patterns
+## Pick the Pattern
 
-### 1) Fixed Window Size
-- Use when the window length is known in advance.
-- Common problems: permutation in string, anagrams, fixed-size substring checks.
-- Maintain counts and slide one step at a time.
-- Key idea: window size stays constant, only contents change.
+| Problem asks for... | Use | Main idea |
+| --- | --- | --- |
+| A known window length | Fixed-size window | Add the right item; remove the left item once size is too large. |
+| Longest valid subarray / substring | Variable window — maximize | Expand right; shrink only while invalid. |
+| Shortest valid subarray / substring | Variable window — minimize | Expand right until valid; shrink while it remains valid. |
+| Best buy before a later sell | Running minimum | Track the lowest value seen so far. |
 
-### 2) Dynamic Window (Maximize)
-- Use when you want the longest valid window.
-- Expand `right`, then shrink `left` only when needed.
-- Common problems: longest substring without repeating characters, longest repeating character replacement, max consecutive ones.
-- Key idea: keep the window valid and grow it as much as possible.
+## Core Rules
 
-### 3) Dynamic Window (Minimize)
-- Use when you want the shortest valid window.
-- Expand `right` until valid, then shrink `left` while still valid.
-- Common problems: minimum window substring, minimum size subarray sum.
-- Key idea: find the smallest window that satisfies the condition.
+- `left` and `right` describe one contiguous window: `items[left:right + 1]`.
+- On expansion, update the state for `items[right]`.
+- On shrinking, undo the state for `items[left]`, then increment `left`.
+- For a longest-window question, record the answer after restoring validity.
+- For a shortest-window question, record the answer before shrinking a valid window.
+- A frequency map plus a counter (`missing`, `matches`, or `distinct`) is usually clearer than repeatedly comparing whole maps.
 
-### 4) At Most / Exactly K Distinct
-- Use counters for distinct elements and a sliding window.
-- Track how many elements are in the window.
-- Common problems: subarray product less than K, subarrays with K different integers.
-- Key idea: maintain validity with a frequency map.
+## Templates
 
-### 5) Monotonic Deque
-- Use when you need max/min in every window.
-- Common problem: sliding window maximum.
-- Keep deque in increasing/decreasing order.
-- Pop out-of-range indices and useless values.
+### Fixed-size window
 
-## Most Important Questions
+```python
+left = 0
+for right, value in enumerate(items):
+    add(value)
 
-### 1) Best Time to Buy and Sell Stock
-- Pattern: running min / two pointers
-- Track minimum price so far
-- Profit = current price - min price
+    if right - left + 1 > k:
+        remove(items[left])
+        left += 1
 
-### 2) Longest Substring Without Repeating Characters
-- Pattern: dynamic window maximize
-- Use a map of last seen index
-- If duplicate appears in current window, move `left`
+    if right - left + 1 == k:
+        update_answer()
+```
 
-### 3) Longest Repeating Character Replacement
-- Pattern: dynamic window with max frequency
-- Valid if `window_len - max_freq <= k`
-- Expand right, shrink left when needed
+### Longest valid window
 
-### 4) Permutation in String
-- Pattern: fixed window size
-- Compare window frequency with pattern frequency
+```python
+left = 0
+for right, value in enumerate(items):
+    add(value)
 
-### 5) Find All Anagrams in a String
-- Pattern: fixed window size
-- Collect every index where window frequency matches pattern
+    while window_is_invalid():
+        remove(items[left])
+        left += 1
 
-### 6) Minimum Window Substring
-- Pattern: dynamic window minimize
-- Expand until window contains all needed characters
-- Then shrink while still valid
+    answer = max(answer, right - left + 1)
+```
 
-### 7) Minimum Size Subarray Sum
-- Pattern: dynamic window minimize
-- Maintain running sum
-- While sum >= target, try shrinking from left
+### Shortest valid window
 
-### 8) Max Consecutive Ones III
-- Pattern: dynamic window with at most k zeros
-- Expand right, shrink left when zeros > k
+```python
+left = 0
+for right, value in enumerate(items):
+    add(value)
 
-### 9) Subarray Product Less Than K
-- Pattern: at most / counting valid subarrays
-- Use prefix-style counting with sliding window
+    while window_is_valid():
+        answer = min(answer, right - left + 1)
+        remove(items[left])
+        left += 1
+```
 
-### 10) Sliding Window Maximum
-- Pattern: monotonic deque
-- Keep indices in decreasing order of values
+## Problems in This Folder
 
-### 11) Subarrays with K Different Integers
-- Pattern: exact K = atMost(K) - atMost(K-1)
-- Use two sliding-window runs
+### 1. Best Time to Buy and Sell Stock
+
+- Pattern: running minimum
+- Keep the cheapest price before the current day.
+- At each price, update `profit = max(profit, price - min_price)`.
+- Time: `O(n)` · Space: `O(1)`
+
+### 2. Longest Substring Without Repeating Characters
+
+- Pattern: variable window — maximize
+- Store each character's latest index.
+- If a repeated character is inside the current window, move `left` just after its previous index.
+- Time: `O(n)` · Space: `O(min(n, charset))`
+
+### 3. Longest Repeating Character Replacement
+
+- Pattern: variable window — maximize with frequency counts
+- A window is valid when `window_length - most_frequent_count <= k`.
+- Shrink while more than `k` replacements would be required.
+- Time: `O(n)` · Space: `O(charset)`
+
+### 4. Permutation in String
+
+- Pattern: fixed-size frequency window
+- The window length must equal `len(pattern)`.
+- Compare the character requirements of the pattern with the current window.
+- Time: `O(n)` · Space: `O(charset)`
+
+### 5. Minimum Window Substring
+
+- Pattern: variable window — minimize
+- Expand until all required characters and counts are present.
+- Then shrink from the left while the window stays valid.
+- Time: `O(n + m)` · Space: `O(charset)`
+
+### 6. Minimum Size Subarray Sum
+
+- Pattern: variable window — minimize
+- With positive numbers, expand the running sum and shrink while `sum >= target`.
+- This approach does **not** work unchanged if negative values are allowed.
+- Time: `O(n)` · Space: `O(1)`
 
 ## Common Mistakes
-- Forgetting to shrink the window when it becomes invalid
-- Using `left` and `right` incorrectly
-- Not updating counts when moving `left` or `right`
-- Confusing fixed-window and variable-window problems
-- For monotonic deque, forgetting to remove out-of-range indices
 
-## Fast Recall Template
+- Using a window when the problem is not contiguous.
+- Updating the answer at the wrong time: after validity for maximums, before shrinking for minimums.
+- Forgetting to remove the left element from the count or sum.
+- Moving `left` backward when handling duplicates; use `left = max(left, last_seen[char] + 1)`.
+- Treating a fixed-size window as valid before it reaches its required length.
+- Applying the positive-number sum pattern to arrays containing negative values.
 
-### Dynamic maximize
-```python
-while invalid:
-    left += 1
-right += 1
-```
+## Fast Recall
 
-### Dynamic minimize
-```python
-while valid:
-    update answer
-    left += 1
-right += 1
-```
-
-### Fixed window
-```python
-window = arr[left:right+1]
-# maintain counts, then slide
-```
-
-### Monotonic deque
-```python
-while deque and deque[-1] < current:
-    deque.pop()
-deque.append(index)
-```
-
-## Revision Notes
-- If the window length is fixed, use a fixed-size pattern.
-- If you are maximizing length, use dynamic window expansion.
-- If you are minimizing length, expand first, then shrink.
-- If you need max/min in each window, use a monotonic deque.
-- If the question is about counts or frequencies, think in terms of valid/invalid windows.
+- **Longest** → expand, then shrink only if invalid.
+- **Shortest** → expand until valid, then shrink as much as possible.
+- **Exact length** → add right, remove left once too large.
+- **Characters / distinct values** → frequency map.
+- **Buy then sell later** → minimum value seen so far.
