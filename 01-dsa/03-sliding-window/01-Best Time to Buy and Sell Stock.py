@@ -46,15 +46,13 @@ This gives O(n) time and O(1) space."
 '''
 class Solution:
     def maxProfit(self, prices):
-        min_price = prices[0]
-        max_profit = 0
+        minP = prices[0]
+        profit = 0
 
-        for price in prices[1:]:
-            profit = price - min_price
-            max_profit = max(max_profit, profit)
+        for price in prices:
+            minP = min(minP, price)
+            profit = max(profit, price - minP)
 
-            min_price = min(min_price, price)
-
-        return max_profit
+        return profit
 
     
